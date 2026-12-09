@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Arlan Borayev — веб-разработчик</title>
+<meta name="claude:search" content="Личная страница-визитка веб-разработчика: аватар, имя, описание услуг и столбик кнопок на WhatsApp, Telegram, Instagram, почту и GitHub. Главная кнопка скачивает файл контакта vCard. Тёмная тема, вертикальная мобильная раскладка, похоже на Linktree или link-in-bio страницу. Открывается по NFC-метке вместо бумажной визитки.">
+<meta name="description" content="Сайты, QR-меню и Telegram-боты для бизнеса. Almaty.">
+<meta name="theme-color" content="#0a0a0c">
+<meta property="og:title" content="Arlan Borayev — веб-разработчик">
+<meta property="og:description" content="Сайты, QR-меню и Telegram-боты для бизнеса. Almaty.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🦉</text></svg>">
+<style>
+  *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+
+  :root{
+    --bg:#08090c;
+    --surface:#111319;
+    --surface-2:#171a22;
+    --line:#23262f;
+    --text:#edeef2;
+    --muted:#888e9c;
+    --a1:#7c5cff;
+    --a2:#22d3ee;
+  }
+
+  html{-webkit-text-size-adjust:100%}
+
+  body{
+    min-height:100vh;
+    min-height:100dvh;
+    background:var(--bg);
+    color:var(--text);
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+    -webkit-font-smoothing:antialiased;
+    display:flex;
+    justify-content:center;
+    padding:40px 20px 56px;
+    position:relative;
+    overflow-x:hidden;
+  }
+
+  body::before{
+    content:"";
+    position:fixed;
+    top:-200px;left:50%;
+    width:620px;height:460px;
+    transform:translateX(-50%);
+    background:radial-gradient(ellipse at center,rgba(124,92,255,.22),rgba(34,211,238,.10) 45%,transparent 70%);
+    filter:blur(20px);
+    pointer-events:none;
+    z-index:0;
+  }
+
+  .wrap{width:100%;max-width:400px;position:relative;z-index:1}
+
+  /* ── шапка ── */
+  .head{text-align:center;margin-bottom:30px}
+
+  .avatar{
+    width:104px;height:104px;
+    margin:0 auto 18px;
+    border-radius:50%;
+    padding:2.5px;
+    background:linear-gradient(140deg,var(--a1),var(--a2));
+    box-shadow:0 10px 36px rgba(124,92,255,.32);
+  }
+  .avatar-in{
+    width:100%;height:100%;
+    border-radius:50%;
+    background:var(--surface);
+    display:flex;align-items:center;justify-content:center;
+    overflow:hidden;
+    font-size:40px;font-weight:600;letter-spacing:-1px;
+  }
+  .avatar-in img{width:100%;height:100%;object-fit:cover;display:block}
+
+  h1{font-size:25px;font-weight:650;letter-spacing:-.4px;margin-bottom:8px}
+
+  .role{font-size:14.5px;color:var(--muted);line-height:1.55}
+  .role b{color:#c9ccd6;font-weight:550}
+
+  .tags{display:flex;flex-wrap:wrap;gap:7px;justify-content:center;margin-top:15px}
+  .tag{
+    font-size:11.5px;letter-spacing:.3px;
+    color:#a9aebd;
+    border:1px solid var(--line);
+    background:rgba(255,255,255,.025);
+    padding:5px 11px;border-radius:100px;
+  }
+
+  /* ── кнопки ── */
+  .links{display:flex;flex-direction:column;gap:9px}
+
+  .btn{
+    display:flex;align-items:center;gap:13px;
+    padding:14px 16px;
+    background:var(--surface);
+    border:1px solid var(--line);
+    border-radius:15px;
+    color:var(--text);
+    text-decoration:none;
+    font-size:15px;font-weight:500;
+    transition:background .16s ease,border-color .16s ease,transform .1s ease;
+    -webkit-tap-highlight-color:transparent;
+  }
+  .btn:active{transform:scale(.982);background:var(--surface-2)}
+  @media(hover:hover){.btn:hover{background:var(--surface-2);border-color:#30343f}}
+
+  .btn .ico{
+    width:34px;height:34px;flex:0 0 34px;
+    border-radius:10px;
+    display:flex;align-items:center;justify-content:center;
+    background:rgba(255,255,255,.05);
+  }
+  .btn .ico svg{width:18px;height:18px;display:block}
+  .btn .txt{flex:1;min-width:0}
+  .btn .sub{display:block;font-size:12px;color:var(--muted);font-weight:400;margin-top:2px}
+  .btn .arr{color:#4a4f5c;flex:0 0 auto}
+  .btn .arr svg{width:15px;height:15px;display:block}
+
+  .btn.primary{
+    background:linear-gradient(135deg,var(--a1),#5b8cff);
+    border-color:transparent;
+    color:#fff;font-weight:600;
+    box-shadow:0 8px 24px rgba(124,92,255,.3);
+    margin-bottom:5px;
+  }
+  .btn.primary .ico{background:rgba(255,255,255,.18)}
+  .btn.primary .sub{color:rgba(255,255,255,.72)}
+  .btn.primary .arr{color:rgba(255,255,255,.6)}
+  @media(hover:hover){.btn.primary:hover{filter:brightness(1.07);border-color:transparent}}
+
+  .fallback{
+    display:block;width:100%;
+    margin:-1px 0 5px;padding:9px 4px;
+    background:none;border:0;
+    color:#6b7180;font-size:12px;font-family:inherit;
+    text-align:center;cursor:pointer;
+    text-decoration:underline;text-underline-offset:3px;
+  }
+  .fallback:active{color:var(--text)}
+
+  footer{margin-top:30px;text-align:center;font-size:11.5px;color:#4a4f5c;line-height:1.7}
+  footer a{color:#6b7180;text-decoration:none}
+
+  .anim{opacity:0;transform:translateY(10px);animation:up .5s cubic-bezier(.21,.9,.3,1) forwards}
+  @keyframes up{to{opacity:1;transform:none}}
+  @media(prefers-reduced-motion:reduce){.anim{animation:none;opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="head anim" style="animation-delay:.02s">
+    <div class="avatar">
+      <div class="avatar-in">
+        <img src="avatar.jpg" alt="Arlan Borayev" onerror="this.remove()">
+        A
+      </div>
+    </div>
+
+    <h1>Arlan Borayev</h1>
+    <p class="role"><b>Веб-разработчик</b><br>Делаю сайты и Telegram-боты для бизнеса</p>
+
+    <div class="tags">
+      <span class="tag">Сайты</span>
+      <span class="tag">QR-меню</span>
+      <span class="tag">Telegram-боты</span>
+      <span class="tag">Almaty</span>
+    </div>
+  </header>
+
+  <div class="links">
+
+    <a class="btn primary anim" style="animation-delay:.08s" href="#" id="saveContact">
+      <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></span>
+      <span class="txt">Сохранить контакт<span class="sub">Добавить меня в телефонную книгу</span></span>
+      <span class="arr"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M19 12l-7 7-7-7"/></svg></span>
+    </a>
+    <button class="fallback" id="fallback" hidden>файл не скачался? скопировать контакт</button>
+
+    <a class="btn anim" style="animation-delay:.13s" href="https://wa.me/77006249745" target="_blank" rel="noopener">
+      <span class="ico"><svg viewBox="0 0 24 24" fill="#25d366"><path d="M12 2a10 10 0 0 0-8.5 15.2L2 22l4.9-1.4A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.2 1.2-1.7 1.2-.5.1-1 .1-1.7-.1-1.4-.5-3-1.6-4.2-3.1-.9-1.1-1.5-2.4-1.5-3.3 0-.9.5-1.5.8-1.8.2-.2.4-.3.6-.3h.5c.2 0 .4 0 .5.4l.7 1.6c.1.2 0 .4-.1.5l-.4.5c-.1.2-.2.3-.1.5.3.6 1.6 2.1 2.9 2.6.2.1.4.1.5-.1l.5-.6c.2-.2.3-.2.5-.1l1.6.8c.3.1.3.3.3.5s0 .5-.2.8z"/></svg></span>
+      <span class="txt">WhatsApp<span class="sub">+7 700 624 97 45</span></span>
+      <span class="arr"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"/></svg></span>
+    </a>
+
+    <a class="btn anim" style="animation-delay:.17s" href="https://t.me/noctiss" target="_blank" rel="noopener">
+      <span class="ico"><svg viewBox="0 0 24 24" fill="#29a9eb"><path d="M21.9 4.3 18.7 19.4c-.2 1-.9 1.3-1.7.8l-4.6-3.4-2.2 2.2c-.3.3-.5.4-.9.4l.3-4.5 8.3-7.5c.4-.3-.1-.5-.6-.2l-10.2 6.4-4.4-1.4c-1-.3-1-1 .2-1.4l17.2-6.6c.8-.3 1.5.2 1.3 1.1z"/></svg></span>
+      <span class="txt">Telegram<span class="sub">@noctiss</span></span>
+      <span class="arr"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"/></svg></span>
+    </a>
+
+    <a class="btn anim" style="animation-delay:.21s" href="https://instagram.com/stackwave.code" target="_blank" rel="noopener">
+      <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="#e1306c" stroke-width="2" stroke-linecap="round"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1.2" fill="#e1306c" stroke="none"/></svg></span>
+      <span class="txt">Instagram<span class="sub">@stackwave.code</span></span>
+      <span class="arr"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"/></svg></span>
+    </a>
+
+    <a class="btn anim" style="animation-delay:.25s" href="mailto:arlanboraev125@gmail.com">
+      <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="#9aa4b8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m2 7 10 6 10-6"/></svg></span>
+      <span class="txt">Почта<span class="sub">arlanboraev125@gmail.com</span></span>
+      <span class="arr"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"/></svg></span>
+    </a>
+
+    <a class="btn anim" style="animation-delay:.29s" href="https://github.com/arlan-4ik" target="_blank" rel="noopener">
+      <span class="ico"><svg viewBox="0 0 24 24" fill="#e8e8ea"><path d="M12 2a10 10 0 0 0-3.2 19.5c.5.1.7-.2.7-.5v-1.8c-2.8.6-3.4-1.3-3.4-1.3-.4-1.2-1.1-1.5-1.1-1.5-.9-.6.1-.6.1-.6 1 .1 1.5 1 1.5 1 .9 1.5 2.3 1.1 2.9.8.1-.7.4-1.1.6-1.4-2.2-.3-4.6-1.1-4.6-5 0-1.1.4-2 1-2.7-.1-.3-.4-1.3.1-2.6 0 0 .8-.3 2.7 1a9.4 9.4 0 0 1 5 0c1.9-1.3 2.7-1 2.7-1 .5 1.3.2 2.3.1 2.6.6.7 1 1.6 1 2.7 0 3.9-2.4 4.7-4.6 5 .4.3.7.9.7 1.9v2.8c0 .3.2.6.7.5A10 10 0 0 0 12 2z"/></svg></span>
+      <span class="txt">GitHub<span class="sub">github.com/arlan-4ik</span></span>
+      <span class="arr"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"/></svg></span>
+    </a>
+
+  </div>
+
+  <footer class="anim" style="animation-delay:.34s">
+    Приложи телефон к карте — откроется эта страница<br>
+    <a href="#" id="copyLink">скопировать ссылку</a>
+  </footer>
+
+</div>
+
+<script>
+const ME = {
+  firstName: "Arlan",
+  lastName:  "Borayev",
+  phone:     "+77006249745",
+  email:     "arlanboraev125@gmail.com",
+  org:       "StackWave",
+  title:     "Веб-разработчик",
+  city:      "Almaty",
+  site:      "https://arlan-4ik.github.io/card",
+  telegram:  "https://t.me/noctiss"
+};
+
+const VCF = [
+    "BEGIN:VCARD",
+    "VERSION:3.0",
+    `N:${ME.lastName};${ME.firstName};;;`,
+    `FN:${ME.firstName} ${ME.lastName}`,
+    `ORG:${ME.org}`,
+    `TITLE:${ME.title}`,
+    `TEL;TYPE=CELL:${ME.phone}`,
+    `EMAIL;TYPE=INTERNET:${ME.email}`,
+    `ADR;TYPE=WORK:;;;${ME.city};;;`,
+    `URL:${ME.site}`,
+    `X-SOCIALPROFILE;TYPE=telegram:${ME.telegram}`,
+    "END:VCARD"
+].join("\r\n");
+
+const fallback = document.getElementById("fallback");
+
+document.getElementById("saveContact").addEventListener("click", function (e) {
+  e.preventDefault();
+
+  const url = URL.createObjectURL(new Blob([VCF], { type: "text/vcard;charset=utf-8" }));
+  const a = document.createElement("a");
+  a.href = url;
+  a.download = `${ME.firstName}_${ME.lastName}.vcf`;
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 4000);
+
+  fallback.hidden = false;
+});
+
+fallback.addEventListener("click", async function () {
+  const plain =
+    `${ME.firstName} ${ME.lastName}\n${ME.title}, ${ME.org}\n` +
+    `${ME.phone}\n${ME.email}\n${ME.telegram}\n${ME.city}`;
+  try {
+    await navigator.clipboard.writeText(plain);
+    this.textContent = "контакт скопирован ✓";
+  } catch (_) {
+    this.textContent = `${ME.phone} · ${ME.email}`;
+  }
+});
+
+document.getElementById("copyLink").addEventListener("click", async function (e) {
+  e.preventDefault();
+  try {
+    await navigator.clipboard.writeText(location.href);
+    const t = this.textContent;
+    this.textContent = "скопировано ✓";
+    setTimeout(() => (this.textContent = t), 1800);
+  } catch (_) {}
+});
+</script>
+</body>
+</html>
